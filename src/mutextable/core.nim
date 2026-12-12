@@ -6,13 +6,15 @@
 ##
 ## Locking rules: one lock per box, and the lock is not reentrant.
 ## Do not nest `withLock`, `withValue`, `tryWithLock`, or `withTable`
-## on the same box. Snapshots (`keys`, `values`, `pairs`) copy under a
+## on the same box. Nesting behavior differs by platform (Windows
+## locks may tolerate it); never rely on it. Snapshots (`keys`, `values`, `pairs`) copy under a
 ## short lock instead of holding it while you iterate.
 
 when not compileOption("threads"):
   {.error: "mutextable requires --threads:on.".}
 
 import std/locks
+import std/typetraits
 
 type
   MutexBox*[T] = object
@@ -193,3 +195,22 @@ proc swap*[T](m: MutexBoxRef[T], val: var T) {.gcsafe.} =
   ## Ref overload of `swap`.
   withValue(m, p):
     swap(p[], val)
+
+# ----------------------------------------------------------------
+# diagnostics
+# ----------------------------------------------------------------
+
+proc `$`*[T](m: var MutexBox[T]): string {.gcsafe.} =
+  ## Short summary for logs and test failure messages.
+  ## Holds the lock briefly and never touches the OS lock value,
+  ## so generic object printing cannot recurse into it.
+  ## Do not call this while already holding this box's lock.
+  withLock(m):
+    result = "MutexBox[" & name(T) & "]"
+
+proc `$`*[T](m: MutexBoxRef[T]): string {.gcsafe.} =
+  ## Ref overload. Renders `MutexBox[nil]` for a nil ref.
+  if m == nil:
+    return "MutexBox[nil]"
+  withLock(m):
+    result = "MutexBox[" & name(T) & "]"

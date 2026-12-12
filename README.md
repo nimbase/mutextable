@@ -18,7 +18,8 @@
 * Short-lock ops (`[]=`, `[]`, `getOrDefault`, `getOrPut`, `hasKeyOrPut`, `del`, `pop`, `take`, `clear`, `inc`) plus snapshot iteration (`keys`, `values`, `pairs` return copies).
 * `withValue` and `withTable` templates for live access under one held lock, and `tryWithLock` for non-blocking attempts.
 * Copying a box is a compile error. Ownership moves with `move`, or share via `ref`.
-* Locks are not reentrant: never nest locking calls on the same box.
+* Locks are not reentrant: never nest locking calls on the same box
+  (Windows locks may appear to tolerate this; do not rely on it).
 
 ## Examples
 ```nim

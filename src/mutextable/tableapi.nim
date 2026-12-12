@@ -1038,3 +1038,74 @@ proc pairs*[A](m: ref MutexCountTableRef[A]): seq[(A, int)] {.gcsafe.} =
     result = @[]
     for k, v in tables.pairs(p[]):
       result.add((k, v))
+
+# ----------------------------------------------------------------
+# stringify (these beat generic object printing, which cannot
+# handle the OS lock value; they never touch it)
+# ----------------------------------------------------------------
+
+proc `$`*[K, V](m: var MutexTable[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[K, V](m: ref MutexTable[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[K, V](m: var MutexOrderedTable[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[K, V](m: ref MutexOrderedTable[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[K, V](m: var MutexTableRef[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]
+
+proc `$`*[K, V](m: ref MutexTableRef[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]
+
+proc `$`*[K, V](m: var MutexOrderedTableRef[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]
+
+proc `$`*[K, V](m: ref MutexOrderedTableRef[K, V]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]
+
+proc `$`*[A](m: var MutexCountTable[A]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[A](m: ref MutexCountTable[A]): string {.gcsafe.} =
+  withValue(m, p):
+    result = $p[]
+
+proc `$`*[A](m: var MutexCountTableRef[A]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]
+
+proc `$`*[A](m: ref MutexCountTableRef[A]): string {.gcsafe.} =
+  withValue(m, p):
+    if p[] == nil:
+      result = "nil"
+    else:
+      result = $p[]

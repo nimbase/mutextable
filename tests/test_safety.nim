@@ -3,6 +3,14 @@ import std/typedthreads
 import mutextable
 
 var gStress: MutexTable[int, int]
+var gContendBox: MutexBox[int]
+var gHeld, gRelease: Channel[bool]
+
+proc contendHolder() {.thread.} =
+  {.cast(gcsafe).}:
+    withLock(gContendBox):
+      gHeld.send(true)
+      discard gRelease.recv()
 
 proc stressWriter(id: int) {.thread.} =
   {.cast(gcsafe).}:
@@ -49,19 +57,44 @@ suite "safety and edge cases":
       discard m.hasKey(1)
     m.deinitMutexBox()
 
-  test "tryWithLock reports contention without blocking":
-    var b = initMutexBox(0)
+  test "tryWithLock sees cross-thread contention":
+    # Same-thread nesting is platform-defined (Windows locks recurse),
+    # so contention is tested across threads, where tryAcquire fails
+    # on every platform while another thread holds the lock.
+    gHeld.open()
+    gRelease.open()
+    gContendBox = initMutexBox(0)
+    var thr: Thread[void]
+    createThread(thr, contendHolder)
+    discard gHeld.recv()
     var ran = false
-    withLock(b):
-      let got = tryWithLock(b):
-        ran = true
-      check not got
+    let got = tryWithLock(gContendBox):
+      ran = true
+    check not got
     check not ran
-    let got2 = tryWithLock(b):
+    gRelease.send(true)
+    joinThread(thr)
+    let got2 = tryWithLock(gContendBox):
       ran = true
     check got2
     check ran
+    gContendBox.deinitMutexBox()
+    gHeld.close()
+    gRelease.close()
+
+  test "$ summaries never touch the lock":
+    var b = initMutexBox(5)
+    let sb = $b
+    check sb.len > 0
+    check sb[0 .. 8] == "MutexBox["
     b.deinitMutexBox()
+    var m = initMutexTable[int, int]()
+    m[1] = 2
+    check $m == "{1: 2}"
+    var r = newMutexTable[int, int]()
+    check $r == "{:}"
+    r.deinitMutexBox()
+    m.deinitMutexBox()
 
   test "hasKeyOrPut inserts atomically":
     var m = initMutexTable[int, string]()
