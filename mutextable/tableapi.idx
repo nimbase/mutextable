@@ -1,0 +1,237 @@
+nimTitle	tableapi	mutextable/tableapi.html	module mutextable/tableapi		0
+nim	MutexTable	mutextable/tableapi.html#MutexTable	type MutexTable		19
+nim	MutexOrderedTable	mutextable/tableapi.html#MutexOrderedTable	type MutexOrderedTable		20
+nim	MutexTableRef	mutextable/tableapi.html#MutexTableRef	type MutexTableRef		21
+nim	MutexOrderedTableRef	mutextable/tableapi.html#MutexOrderedTableRef	type MutexOrderedTableRef		22
+nim	MutexCountTable	mutextable/tableapi.html#MutexCountTable	type MutexCountTable		23
+nim	MutexCountTableRef	mutextable/tableapi.html#MutexCountTableRef	type MutexCountTableRef		24
+nim	initMutexTable	mutextable/tableapi.html#initMutexTable,int	proc initMutexTable[K, V](initialSize: int = tables.defaultInitialSize): MutexTable[\n    K, V]		30
+nim	newMutexTable	mutextable/tableapi.html#newMutexTable,int	proc newMutexTable[K, V](initialSize: int = tables.defaultInitialSize): ref MutexTable[\n    K, V]		33
+nim	initMutexOrderedTable	mutextable/tableapi.html#initMutexOrderedTable,int	proc initMutexOrderedTable[K, V](initialSize: int = tables.defaultInitialSize): MutexOrderedTable[\n    K, V]		36
+nim	newMutexOrderedTable	mutextable/tableapi.html#newMutexOrderedTable,int	proc newMutexOrderedTable[K, V](initialSize: int = tables.defaultInitialSize): ref MutexOrderedTable[\n    K, V]		39
+nim	initMutexTableRef	mutextable/tableapi.html#initMutexTableRef,int	proc initMutexTableRef[K, V](initialSize: int = tables.defaultInitialSize): MutexTableRef[\n    K, V]		42
+nim	newMutexTableRef	mutextable/tableapi.html#newMutexTableRef,int	proc newMutexTableRef[K, V](initialSize: int = tables.defaultInitialSize): ref MutexTableRef[\n    K, V]		45
+nim	initMutexOrderedTableRef	mutextable/tableapi.html#initMutexOrderedTableRef,int	proc initMutexOrderedTableRef[K, V](initialSize: int = tables.defaultInitialSize): MutexOrderedTableRef[\n    K, V]		48
+nim	newMutexOrderedTableRef	mutextable/tableapi.html#newMutexOrderedTableRef,int	proc newMutexOrderedTableRef[K, V](initialSize: int = tables.defaultInitialSize): ref MutexOrderedTableRef[\n    K, V]		51
+nim	initMutexCountTable	mutextable/tableapi.html#initMutexCountTable,int	proc initMutexCountTable[A](initialSize: int = tables.defaultInitialSize): MutexCountTable[\n    A]		54
+nim	newMutexCountTable	mutextable/tableapi.html#newMutexCountTable,int	proc newMutexCountTable[A](initialSize: int = tables.defaultInitialSize): ref MutexCountTable[\n    A]		57
+nim	initMutexCountTableRef	mutextable/tableapi.html#initMutexCountTableRef,int	proc initMutexCountTableRef[A](initialSize: int = tables.defaultInitialSize): MutexCountTableRef[\n    A]		60
+nim	newMutexCountTableRef	mutextable/tableapi.html#newMutexCountTableRef,int	proc newMutexCountTableRef[A](initialSize: int = tables.defaultInitialSize): ref MutexCountTableRef[\n    A]		63
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexTable[K,V],untyped,untyped	template withTable[K, V](m: var MutexTable[K, V]; t: untyped; body: untyped): untyped		70
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexTable[K,V],untyped,untyped	template withTable[K, V](m: ref MutexTable[K, V]; t: untyped; body: untyped): untyped		74
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexOrderedTable[K,V],untyped,untyped	template withTable[K, V](m: var MutexOrderedTable[K, V]; t: untyped; body: untyped): untyped		77
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexOrderedTable[K,V],untyped,untyped	template withTable[K, V](m: ref MutexOrderedTable[K, V]; t: untyped; body: untyped): untyped		80
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexTableRef[K,V],untyped,untyped	template withTable[K, V](m: var MutexTableRef[K, V]; t: untyped; body: untyped): untyped		83
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexTableRef[K,V],untyped,untyped	template withTable[K, V](m: ref MutexTableRef[K, V]; t: untyped; body: untyped): untyped		86
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexOrderedTableRef[K,V],untyped,untyped	template withTable[K, V](m: var MutexOrderedTableRef[K, V]; t: untyped; body: untyped): untyped		89
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexOrderedTableRef[K,V],untyped,untyped	template withTable[K, V](m: ref MutexOrderedTableRef[K, V]; t: untyped; body: untyped): untyped		92
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexCountTable[A],untyped,untyped	template withTable[A](m: var MutexCountTable[A]; t: untyped; body: untyped): untyped		95
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexCountTable[A],untyped,untyped	template withTable[A](m: ref MutexCountTable[A]; t: untyped; body: untyped): untyped		99
+nim	withTable	mutextable/tableapi.html#withTable.t,MutexCountTableRef[A],untyped,untyped	template withTable[A](m: var MutexCountTableRef[A]; t: untyped; body: untyped): untyped		102
+nim	withTable	mutextable/tableapi.html#withTable.t,ref.MutexCountTableRef[A],untyped,untyped	template withTable[A](m: ref MutexCountTableRef[A]; t: untyped; body: untyped): untyped		105
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexTable[K,V],K,sinkV	proc `[]=`[K, V](m: var MutexTable[K, V]; key: K; val: sink V)		112
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexTable[K,V],K,sinkV	proc `[]=`[K, V](m: ref MutexTable[K, V]; key: K; val: sink V)		116
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexOrderedTable[K,V],K,sinkV	proc `[]=`[K, V](m: var MutexOrderedTable[K, V]; key: K; val: sink V)		120
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexOrderedTable[K,V],K,sinkV	proc `[]=`[K, V](m: ref MutexOrderedTable[K, V]; key: K; val: sink V)		124
+nim	`[]`	mutextable/tableapi.html#[],MutexTable[K,V],K	proc `[]`[K, V](m: var MutexTable[K, V]; key: K): V		128
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexTable[K,V],K	proc `[]`[K, V](m: ref MutexTable[K, V]; key: K): V		132
+nim	`[]`	mutextable/tableapi.html#[],MutexOrderedTable[K,V],K	proc `[]`[K, V](m: var MutexOrderedTable[K, V]; key: K): V		136
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexOrderedTable[K,V],K	proc `[]`[K, V](m: ref MutexOrderedTable[K, V]; key: K): V		140
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexTable[K,V],K	proc getOrDefault[K, V](m: var MutexTable[K, V]; key: K): V		144
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexTable[K,V],K	proc getOrDefault[K, V](m: ref MutexTable[K, V]; key: K): V		148
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexTable[K,V],K,V	proc getOrDefault[K, V](m: var MutexTable[K, V]; key: K; def: V): V		152
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexTable[K,V],K,V	proc getOrDefault[K, V](m: ref MutexTable[K, V]; key: K; def: V): V		156
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexOrderedTable[K,V],K	proc getOrDefault[K, V](m: var MutexOrderedTable[K, V]; key: K): V		160
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexOrderedTable[K,V],K	proc getOrDefault[K, V](m: ref MutexOrderedTable[K, V]; key: K): V		164
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexOrderedTable[K,V],K,V	proc getOrDefault[K, V](m: var MutexOrderedTable[K, V]; key: K; def: V): V		168
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexOrderedTable[K,V],K,V	proc getOrDefault[K, V](m: ref MutexOrderedTable[K, V]; key: K; def: V): V		172
+nim	getOrPut	mutextable/tableapi.html#getOrPut,MutexTable[K,V],K,V	proc getOrPut[K, V](m: var MutexTable[K, V]; key: K; val: V): V		176
+nim	getOrPut	mutextable/tableapi.html#getOrPut,ref.MutexTable[K,V],K,V	proc getOrPut[K, V](m: ref MutexTable[K, V]; key: K; val: V): V		185
+nim	getOrPut	mutextable/tableapi.html#getOrPut,MutexOrderedTable[K,V],K,V	proc getOrPut[K, V](m: var MutexOrderedTable[K, V]; key: K; val: V): V		193
+nim	getOrPut	mutextable/tableapi.html#getOrPut,ref.MutexOrderedTable[K,V],K,V	proc getOrPut[K, V](m: ref MutexOrderedTable[K, V]; key: K; val: V): V		201
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,MutexTable[K,V],K,V	proc hasKeyOrPut[K, V](m: var MutexTable[K, V]; key: K; val: V): bool		209
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,ref.MutexTable[K,V],K,V	proc hasKeyOrPut[K, V](m: ref MutexTable[K, V]; key: K; val: V): bool		215
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,MutexOrderedTable[K,V],K,V	proc hasKeyOrPut[K, V](m: var MutexOrderedTable[K, V]; key: K; val: V): bool		220
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,ref.MutexOrderedTable[K,V],K,V	proc hasKeyOrPut[K, V](m: ref MutexOrderedTable[K, V]; key: K; val: V): bool		225
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexTable[K,V],K	proc hasKey[K, V](m: var MutexTable[K, V]; key: K): bool		230
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexTable[K,V],K	proc hasKey[K, V](m: ref MutexTable[K, V]; key: K): bool		234
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexOrderedTable[K,V],K	proc hasKey[K, V](m: var MutexOrderedTable[K, V]; key: K): bool		238
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexOrderedTable[K,V],K	proc hasKey[K, V](m: ref MutexOrderedTable[K, V]; key: K): bool		242
+nim	contains	mutextable/tableapi.html#contains,MutexTable[K,V],K	proc contains[K, V](m: var MutexTable[K, V]; key: K): bool		246
+nim	contains	mutextable/tableapi.html#contains,ref.MutexTable[K,V],K	proc contains[K, V](m: ref MutexTable[K, V]; key: K): bool		250
+nim	contains	mutextable/tableapi.html#contains,MutexOrderedTable[K,V],K	proc contains[K, V](m: var MutexOrderedTable[K, V]; key: K): bool		254
+nim	contains	mutextable/tableapi.html#contains,ref.MutexOrderedTable[K,V],K	proc contains[K, V](m: ref MutexOrderedTable[K, V]; key: K): bool		258
+nim	len	mutextable/tableapi.html#len,MutexTable[K,V]	proc len[K, V](m: var MutexTable[K, V]): int		262
+nim	len	mutextable/tableapi.html#len,ref.MutexTable[K,V]	proc len[K, V](m: ref MutexTable[K, V]): int		266
+nim	len	mutextable/tableapi.html#len,MutexOrderedTable[K,V]	proc len[K, V](m: var MutexOrderedTable[K, V]): int		270
+nim	len	mutextable/tableapi.html#len,ref.MutexOrderedTable[K,V]	proc len[K, V](m: ref MutexOrderedTable[K, V]): int		274
+nim	del	mutextable/tableapi.html#del,MutexTable[K,V],K	proc del[K, V](m: var MutexTable[K, V]; key: K)		278
+nim	del	mutextable/tableapi.html#del,ref.MutexTable[K,V],K	proc del[K, V](m: ref MutexTable[K, V]; key: K)		282
+nim	del	mutextable/tableapi.html#del,MutexOrderedTable[K,V],K	proc del[K, V](m: var MutexOrderedTable[K, V]; key: K)		286
+nim	del	mutextable/tableapi.html#del,ref.MutexOrderedTable[K,V],K	proc del[K, V](m: ref MutexOrderedTable[K, V]; key: K)		290
+nim	pop	mutextable/tableapi.html#pop,MutexTable[K,V],K,V	proc pop[K, V](m: var MutexTable[K, V]; key: K; val: var V): bool		294
+nim	pop	mutextable/tableapi.html#pop,ref.MutexTable[K,V],K,V	proc pop[K, V](m: ref MutexTable[K, V]; key: K; val: var V): bool		298
+nim	pop	mutextable/tableapi.html#pop,MutexOrderedTable[K,V],K,V	proc pop[K, V](m: var MutexOrderedTable[K, V]; key: K; val: var V): bool		302
+nim	pop	mutextable/tableapi.html#pop,ref.MutexOrderedTable[K,V],K,V	proc pop[K, V](m: ref MutexOrderedTable[K, V]; key: K; val: var V): bool		306
+nim	take	mutextable/tableapi.html#take,MutexTable[K,V],K,V	proc take[K, V](m: var MutexTable[K, V]; key: K; val: var V): bool		310
+nim	take	mutextable/tableapi.html#take,ref.MutexTable[K,V],K,V	proc take[K, V](m: ref MutexTable[K, V]; key: K; val: var V): bool		314
+nim	take	mutextable/tableapi.html#take,MutexOrderedTable[K,V],K,V	proc take[K, V](m: var MutexOrderedTable[K, V]; key: K; val: var V): bool		318
+nim	take	mutextable/tableapi.html#take,ref.MutexOrderedTable[K,V],K,V	proc take[K, V](m: ref MutexOrderedTable[K, V]; key: K; val: var V): bool		322
+nim	clear	mutextable/tableapi.html#clear,MutexTable[K,V]	proc clear[K, V](m: var MutexTable[K, V])		326
+nim	clear	mutextable/tableapi.html#clear,ref.MutexTable[K,V]	proc clear[K, V](m: ref MutexTable[K, V])		330
+nim	clear	mutextable/tableapi.html#clear,MutexOrderedTable[K,V]	proc clear[K, V](m: var MutexOrderedTable[K, V])		334
+nim	clear	mutextable/tableapi.html#clear,ref.MutexOrderedTable[K,V]	proc clear[K, V](m: ref MutexOrderedTable[K, V])		338
+nim	keys	mutextable/tableapi.html#keys,MutexTable[K,V]	proc keys[K, V](m: var MutexTable[K, V]): seq[K]		342
+nim	keys	mutextable/tableapi.html#keys,ref.MutexTable[K,V]	proc keys[K, V](m: ref MutexTable[K, V]): seq[K]		349
+nim	keys	mutextable/tableapi.html#keys,MutexOrderedTable[K,V]	proc keys[K, V](m: var MutexOrderedTable[K, V]): seq[K]		355
+nim	keys	mutextable/tableapi.html#keys,ref.MutexOrderedTable[K,V]	proc keys[K, V](m: ref MutexOrderedTable[K, V]): seq[K]		361
+nim	values	mutextable/tableapi.html#values,MutexTable[K,V]	proc values[K, V](m: var MutexTable[K, V]): seq[V]		367
+nim	values	mutextable/tableapi.html#values,ref.MutexTable[K,V]	proc values[K, V](m: ref MutexTable[K, V]): seq[V]		373
+nim	values	mutextable/tableapi.html#values,MutexOrderedTable[K,V]	proc values[K, V](m: var MutexOrderedTable[K, V]): seq[V]		379
+nim	values	mutextable/tableapi.html#values,ref.MutexOrderedTable[K,V]	proc values[K, V](m: ref MutexOrderedTable[K, V]): seq[V]		385
+nim	pairs	mutextable/tableapi.html#pairs,MutexTable[K,V]	proc pairs[K, V](m: var MutexTable[K, V]): seq[(K, V)]		391
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexTable[K,V]	proc pairs[K, V](m: ref MutexTable[K, V]): seq[(K, V)]		398
+nim	pairs	mutextable/tableapi.html#pairs,MutexOrderedTable[K,V]	proc pairs[K, V](m: var MutexOrderedTable[K, V]): seq[(K, V)]		404
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexOrderedTable[K,V]	proc pairs[K, V](m: ref MutexOrderedTable[K, V]): seq[(K, V)]		410
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexTableRef[K,V],K,sinkV	proc `[]=`[K, V](m: var MutexTableRef[K, V]; key: K; val: sink V)		424
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexTableRef[K,V],K,sinkV	proc `[]=`[K, V](m: ref MutexTableRef[K, V]; key: K; val: sink V)		429
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexOrderedTableRef[K,V],K,sinkV	proc `[]=`[K, V](m: var MutexOrderedTableRef[K, V]; key: K; val: sink V)		434
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexOrderedTableRef[K,V],K,sinkV	proc `[]=`[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; val: sink V)		439
+nim	`[]`	mutextable/tableapi.html#[],MutexTableRef[K,V],K	proc `[]`[K, V](m: var MutexTableRef[K, V]; key: K): V		444
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexTableRef[K,V],K	proc `[]`[K, V](m: ref MutexTableRef[K, V]; key: K): V		449
+nim	`[]`	mutextable/tableapi.html#[],MutexOrderedTableRef[K,V],K	proc `[]`[K, V](m: var MutexOrderedTableRef[K, V]; key: K): V		454
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexOrderedTableRef[K,V],K	proc `[]`[K, V](m: ref MutexOrderedTableRef[K, V]; key: K): V		459
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexTableRef[K,V],K	proc getOrDefault[K, V](m: var MutexTableRef[K, V]; key: K): V		464
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexTableRef[K,V],K	proc getOrDefault[K, V](m: ref MutexTableRef[K, V]; key: K): V		469
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexTableRef[K,V],K,V	proc getOrDefault[K, V](m: var MutexTableRef[K, V]; key: K; def: V): V		474
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexTableRef[K,V],K,V	proc getOrDefault[K, V](m: ref MutexTableRef[K, V]; key: K; def: V): V		479
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexOrderedTableRef[K,V],K	proc getOrDefault[K, V](m: var MutexOrderedTableRef[K, V]; key: K): V		484
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexOrderedTableRef[K,V],K	proc getOrDefault[K, V](m: ref MutexOrderedTableRef[K, V]; key: K): V		489
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexOrderedTableRef[K,V],K,V	proc getOrDefault[K, V](m: var MutexOrderedTableRef[K, V]; key: K; def: V): V		494
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexOrderedTableRef[K,V],K,V	proc getOrDefault[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; def: V): V		499
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexTableRef[K,V],K	proc hasKey[K, V](m: var MutexTableRef[K, V]; key: K): bool		504
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexTableRef[K,V],K	proc hasKey[K, V](m: ref MutexTableRef[K, V]; key: K): bool		509
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexOrderedTableRef[K,V],K	proc hasKey[K, V](m: var MutexOrderedTableRef[K, V]; key: K): bool		514
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexOrderedTableRef[K,V],K	proc hasKey[K, V](m: ref MutexOrderedTableRef[K, V]; key: K): bool		519
+nim	contains	mutextable/tableapi.html#contains,MutexTableRef[K,V],K	proc contains[K, V](m: var MutexTableRef[K, V]; key: K): bool		524
+nim	contains	mutextable/tableapi.html#contains,ref.MutexTableRef[K,V],K	proc contains[K, V](m: ref MutexTableRef[K, V]; key: K): bool		529
+nim	contains	mutextable/tableapi.html#contains,MutexOrderedTableRef[K,V],K	proc contains[K, V](m: var MutexOrderedTableRef[K, V]; key: K): bool		534
+nim	contains	mutextable/tableapi.html#contains,ref.MutexOrderedTableRef[K,V],K	proc contains[K, V](m: ref MutexOrderedTableRef[K, V]; key: K): bool		539
+nim	len	mutextable/tableapi.html#len,MutexTableRef[K,V]	proc len[K, V](m: var MutexTableRef[K, V]): int		544
+nim	len	mutextable/tableapi.html#len,ref.MutexTableRef[K,V]	proc len[K, V](m: ref MutexTableRef[K, V]): int		549
+nim	len	mutextable/tableapi.html#len,MutexOrderedTableRef[K,V]	proc len[K, V](m: var MutexOrderedTableRef[K, V]): int		554
+nim	len	mutextable/tableapi.html#len,ref.MutexOrderedTableRef[K,V]	proc len[K, V](m: ref MutexOrderedTableRef[K, V]): int		559
+nim	del	mutextable/tableapi.html#del,MutexTableRef[K,V],K	proc del[K, V](m: var MutexTableRef[K, V]; key: K)		564
+nim	del	mutextable/tableapi.html#del,ref.MutexTableRef[K,V],K	proc del[K, V](m: ref MutexTableRef[K, V]; key: K)		569
+nim	del	mutextable/tableapi.html#del,MutexOrderedTableRef[K,V],K	proc del[K, V](m: var MutexOrderedTableRef[K, V]; key: K)		574
+nim	del	mutextable/tableapi.html#del,ref.MutexOrderedTableRef[K,V],K	proc del[K, V](m: ref MutexOrderedTableRef[K, V]; key: K)		579
+nim	pop	mutextable/tableapi.html#pop,MutexTableRef[K,V],K,V	proc pop[K, V](m: var MutexTableRef[K, V]; key: K; val: var V): bool		584
+nim	pop	mutextable/tableapi.html#pop,ref.MutexTableRef[K,V],K,V	proc pop[K, V](m: ref MutexTableRef[K, V]; key: K; val: var V): bool		589
+nim	pop	mutextable/tableapi.html#pop,MutexOrderedTableRef[K,V],K,V	proc pop[K, V](m: var MutexOrderedTableRef[K, V]; key: K; val: var V): bool		594
+nim	pop	mutextable/tableapi.html#pop,ref.MutexOrderedTableRef[K,V],K,V	proc pop[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; val: var V): bool		599
+nim	clear	mutextable/tableapi.html#clear,MutexTableRef[K,V]	proc clear[K, V](m: var MutexTableRef[K, V])		604
+nim	clear	mutextable/tableapi.html#clear,ref.MutexTableRef[K,V]	proc clear[K, V](m: ref MutexTableRef[K, V])		609
+nim	clear	mutextable/tableapi.html#clear,MutexOrderedTableRef[K,V]	proc clear[K, V](m: var MutexOrderedTableRef[K, V])		614
+nim	clear	mutextable/tableapi.html#clear,ref.MutexOrderedTableRef[K,V]	proc clear[K, V](m: ref MutexOrderedTableRef[K, V])		619
+nim	keys	mutextable/tableapi.html#keys,MutexTableRef[K,V]	proc keys[K, V](m: var MutexTableRef[K, V]): seq[K]		624
+nim	keys	mutextable/tableapi.html#keys,ref.MutexTableRef[K,V]	proc keys[K, V](m: ref MutexTableRef[K, V]): seq[K]		631
+nim	keys	mutextable/tableapi.html#keys,MutexOrderedTableRef[K,V]	proc keys[K, V](m: var MutexOrderedTableRef[K, V]): seq[K]		638
+nim	keys	mutextable/tableapi.html#keys,ref.MutexOrderedTableRef[K,V]	proc keys[K, V](m: ref MutexOrderedTableRef[K, V]): seq[K]		645
+nim	pairs	mutextable/tableapi.html#pairs,MutexTableRef[K,V]	proc pairs[K, V](m: var MutexTableRef[K, V]): seq[(K, V)]		652
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexTableRef[K,V]	proc pairs[K, V](m: ref MutexTableRef[K, V]): seq[(K, V)]		659
+nim	pairs	mutextable/tableapi.html#pairs,MutexOrderedTableRef[K,V]	proc pairs[K, V](m: var MutexOrderedTableRef[K, V]): seq[(K, V)]		666
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexOrderedTableRef[K,V]	proc pairs[K, V](m: ref MutexOrderedTableRef[K, V]): seq[(K, V)]		673
+nim	inc	mutextable/tableapi.html#inc,MutexCountTable[A],A,int	proc inc[A](m: var MutexCountTable[A]; key: A; val: int = 1)		684
+nim	inc	mutextable/tableapi.html#inc,ref.MutexCountTable[A],A,int	proc inc[A](m: ref MutexCountTable[A]; key: A; val: int = 1)		688
+nim	inc	mutextable/tableapi.html#inc,MutexCountTableRef[A],A,int	proc inc[A](m: var MutexCountTableRef[A]; key: A; val: int = 1)		692
+nim	inc	mutextable/tableapi.html#inc,ref.MutexCountTableRef[A],A,int	proc inc[A](m: ref MutexCountTableRef[A]; key: A; val: int = 1)		698
+nim	`[]`	mutextable/tableapi.html#[],MutexCountTable[A],A	proc `[]`[A](m: var MutexCountTable[A]; key: A): int		704
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexCountTable[A],A	proc `[]`[A](m: ref MutexCountTable[A]; key: A): int		708
+nim	`[]`	mutextable/tableapi.html#[],MutexCountTableRef[A],A	proc `[]`[A](m: var MutexCountTableRef[A]; key: A): int		712
+nim	`[]`	mutextable/tableapi.html#[],ref.MutexCountTableRef[A],A	proc `[]`[A](m: ref MutexCountTableRef[A]; key: A): int		718
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexCountTable[A],A,int	proc `[]=`[A](m: var MutexCountTable[A]; key: A; val: int)		724
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexCountTable[A],A,int	proc `[]=`[A](m: ref MutexCountTable[A]; key: A; val: int)		728
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexCountTable[A],A,int	proc getOrDefault[A](m: var MutexCountTable[A]; key: A; def: int = 0): int		732
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexCountTable[A],A,int	proc getOrDefault[A](m: ref MutexCountTable[A]; key: A; def: int = 0): int		736
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexCountTable[A],A	proc hasKey[A](m: var MutexCountTable[A]; key: A): bool		740
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexCountTable[A],A	proc hasKey[A](m: ref MutexCountTable[A]; key: A): bool		744
+nim	contains	mutextable/tableapi.html#contains,MutexCountTable[A],A	proc contains[A](m: var MutexCountTable[A]; key: A): bool		748
+nim	contains	mutextable/tableapi.html#contains,ref.MutexCountTable[A],A	proc contains[A](m: ref MutexCountTable[A]; key: A): bool		752
+nim	len	mutextable/tableapi.html#len,MutexCountTable[A]	proc len[A](m: var MutexCountTable[A]): int		756
+nim	len	mutextable/tableapi.html#len,ref.MutexCountTable[A]	proc len[A](m: ref MutexCountTable[A]): int		760
+nim	len	mutextable/tableapi.html#len,MutexCountTableRef[A]	proc len[A](m: var MutexCountTableRef[A]): int		764
+nim	len	mutextable/tableapi.html#len,ref.MutexCountTableRef[A]	proc len[A](m: ref MutexCountTableRef[A]): int		770
+nim	del	mutextable/tableapi.html#del,MutexCountTable[A],A	proc del[A](m: var MutexCountTable[A]; key: A)		776
+nim	del	mutextable/tableapi.html#del,ref.MutexCountTable[A],A	proc del[A](m: ref MutexCountTable[A]; key: A)		780
+nim	pop	mutextable/tableapi.html#pop,MutexCountTable[A],A,int	proc pop[A](m: var MutexCountTable[A]; key: A; val: var int): bool		784
+nim	pop	mutextable/tableapi.html#pop,ref.MutexCountTable[A],A,int	proc pop[A](m: ref MutexCountTable[A]; key: A; val: var int): bool		789
+nim	clear	mutextable/tableapi.html#clear,MutexCountTable[A]	proc clear[A](m: var MutexCountTable[A])		794
+nim	clear	mutextable/tableapi.html#clear,ref.MutexCountTable[A]	proc clear[A](m: ref MutexCountTable[A])		798
+nim	keys	mutextable/tableapi.html#keys,MutexCountTable[A]	proc keys[A](m: var MutexCountTable[A]): seq[A]		802
+nim	keys	mutextable/tableapi.html#keys,ref.MutexCountTable[A]	proc keys[A](m: ref MutexCountTable[A]): seq[A]		808
+nim	values	mutextable/tableapi.html#values,MutexTableRef[K,V]	proc values[K, V](m: var MutexTableRef[K, V]): seq[V]		818
+nim	values	mutextable/tableapi.html#values,ref.MutexTableRef[K,V]	proc values[K, V](m: ref MutexTableRef[K, V]): seq[V]		825
+nim	values	mutextable/tableapi.html#values,MutexOrderedTableRef[K,V]	proc values[K, V](m: var MutexOrderedTableRef[K, V]): seq[V]		832
+nim	values	mutextable/tableapi.html#values,ref.MutexOrderedTableRef[K,V]	proc values[K, V](m: ref MutexOrderedTableRef[K, V]): seq[V]		839
+nim	getOrPut	mutextable/tableapi.html#getOrPut,MutexTableRef[K,V],K,V	proc getOrPut[K, V](m: var MutexTableRef[K, V]; key: K; val: V): V		846
+nim	getOrPut	mutextable/tableapi.html#getOrPut,ref.MutexTableRef[K,V],K,V	proc getOrPut[K, V](m: ref MutexTableRef[K, V]; key: K; val: V): V		855
+nim	getOrPut	mutextable/tableapi.html#getOrPut,MutexOrderedTableRef[K,V],K,V	proc getOrPut[K, V](m: var MutexOrderedTableRef[K, V]; key: K; val: V): V		864
+nim	getOrPut	mutextable/tableapi.html#getOrPut,ref.MutexOrderedTableRef[K,V],K,V	proc getOrPut[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; val: V): V		873
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,MutexTableRef[K,V],K,V	proc hasKeyOrPut[K, V](m: var MutexTableRef[K, V]; key: K; val: V): bool		882
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,ref.MutexTableRef[K,V],K,V	proc hasKeyOrPut[K, V](m: ref MutexTableRef[K, V]; key: K; val: V): bool		888
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,MutexOrderedTableRef[K,V],K,V	proc hasKeyOrPut[K, V](m: var MutexOrderedTableRef[K, V]; key: K; val: V): bool		894
+nim	hasKeyOrPut	mutextable/tableapi.html#hasKeyOrPut,ref.MutexOrderedTableRef[K,V],K,V	proc hasKeyOrPut[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; val: V): bool		900
+nim	take	mutextable/tableapi.html#take,MutexTableRef[K,V],K,V	proc take[K, V](m: var MutexTableRef[K, V]; key: K; val: var V): bool		906
+nim	take	mutextable/tableapi.html#take,ref.MutexTableRef[K,V],K,V	proc take[K, V](m: ref MutexTableRef[K, V]; key: K; val: var V): bool		911
+nim	take	mutextable/tableapi.html#take,MutexOrderedTableRef[K,V],K,V	proc take[K, V](m: var MutexOrderedTableRef[K, V]; key: K; val: var V): bool		916
+nim	take	mutextable/tableapi.html#take,ref.MutexOrderedTableRef[K,V],K,V	proc take[K, V](m: ref MutexOrderedTableRef[K, V]; key: K; val: var V): bool		921
+nim	`[]=`	mutextable/tableapi.html#[]=,MutexCountTableRef[A],A,int	proc `[]=`[A](m: var MutexCountTableRef[A]; key: A; val: int)		930
+nim	`[]=`	mutextable/tableapi.html#[]=,ref.MutexCountTableRef[A],A,int	proc `[]=`[A](m: ref MutexCountTableRef[A]; key: A; val: int)		935
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,MutexCountTableRef[A],A,int	proc getOrDefault[A](m: var MutexCountTableRef[A]; key: A; def: int = 0): int		940
+nim	getOrDefault	mutextable/tableapi.html#getOrDefault,ref.MutexCountTableRef[A],A,int	proc getOrDefault[A](m: ref MutexCountTableRef[A]; key: A; def: int = 0): int		945
+nim	hasKey	mutextable/tableapi.html#hasKey,MutexCountTableRef[A],A	proc hasKey[A](m: var MutexCountTableRef[A]; key: A): bool		950
+nim	hasKey	mutextable/tableapi.html#hasKey,ref.MutexCountTableRef[A],A	proc hasKey[A](m: ref MutexCountTableRef[A]; key: A): bool		955
+nim	contains	mutextable/tableapi.html#contains,MutexCountTableRef[A],A	proc contains[A](m: var MutexCountTableRef[A]; key: A): bool		960
+nim	contains	mutextable/tableapi.html#contains,ref.MutexCountTableRef[A],A	proc contains[A](m: ref MutexCountTableRef[A]; key: A): bool		965
+nim	del	mutextable/tableapi.html#del,MutexCountTableRef[A],A	proc del[A](m: var MutexCountTableRef[A]; key: A)		970
+nim	del	mutextable/tableapi.html#del,ref.MutexCountTableRef[A],A	proc del[A](m: ref MutexCountTableRef[A]; key: A)		975
+nim	pop	mutextable/tableapi.html#pop,MutexCountTableRef[A],A,int	proc pop[A](m: var MutexCountTableRef[A]; key: A; val: var int): bool		980
+nim	pop	mutextable/tableapi.html#pop,ref.MutexCountTableRef[A],A,int	proc pop[A](m: ref MutexCountTableRef[A]; key: A; val: var int): bool		986
+nim	clear	mutextable/tableapi.html#clear,MutexCountTableRef[A]	proc clear[A](m: var MutexCountTableRef[A])		992
+nim	clear	mutextable/tableapi.html#clear,ref.MutexCountTableRef[A]	proc clear[A](m: ref MutexCountTableRef[A])		997
+nim	keys	mutextable/tableapi.html#keys,MutexCountTableRef[A]	proc keys[A](m: var MutexCountTableRef[A]): seq[A]		1002
+nim	keys	mutextable/tableapi.html#keys,ref.MutexCountTableRef[A]	proc keys[A](m: ref MutexCountTableRef[A]): seq[A]		1009
+nim	pairs	mutextable/tableapi.html#pairs,MutexCountTable[A]	proc pairs[A](m: var MutexCountTable[A]): seq[(A, int)]		1016
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexCountTable[A]	proc pairs[A](m: ref MutexCountTable[A]): seq[(A, int)]		1022
+nim	pairs	mutextable/tableapi.html#pairs,MutexCountTableRef[A]	proc pairs[A](m: var MutexCountTableRef[A]): seq[(A, int)]		1028
+nim	pairs	mutextable/tableapi.html#pairs,ref.MutexCountTableRef[A]	proc pairs[A](m: ref MutexCountTableRef[A]): seq[(A, int)]		1035
+nim	`$`	mutextable/tableapi.html#$,MutexTable[K,V]	proc `$`[K, V](m: var MutexTable[K, V]): string		1047
+nim	`$`	mutextable/tableapi.html#$,ref.MutexTable[K,V]	proc `$`[K, V](m: ref MutexTable[K, V]): string		1051
+nim	`$`	mutextable/tableapi.html#$,MutexOrderedTable[K,V]	proc `$`[K, V](m: var MutexOrderedTable[K, V]): string		1055
+nim	`$`	mutextable/tableapi.html#$,ref.MutexOrderedTable[K,V]	proc `$`[K, V](m: ref MutexOrderedTable[K, V]): string		1059
+nim	`$`	mutextable/tableapi.html#$,MutexTableRef[K,V]	proc `$`[K, V](m: var MutexTableRef[K, V]): string		1063
+nim	`$`	mutextable/tableapi.html#$,ref.MutexTableRef[K,V]	proc `$`[K, V](m: ref MutexTableRef[K, V]): string		1070
+nim	`$`	mutextable/tableapi.html#$,MutexOrderedTableRef[K,V]	proc `$`[K, V](m: var MutexOrderedTableRef[K, V]): string		1077
+nim	`$`	mutextable/tableapi.html#$,ref.MutexOrderedTableRef[K,V]	proc `$`[K, V](m: ref MutexOrderedTableRef[K, V]): string		1084
+nim	`$`	mutextable/tableapi.html#$,MutexCountTable[A]	proc `$`[A](m: var MutexCountTable[A]): string		1091
+nim	`$`	mutextable/tableapi.html#$,ref.MutexCountTable[A]	proc `$`[A](m: ref MutexCountTable[A]): string		1095
+nim	`$`	mutextable/tableapi.html#$,MutexCountTableRef[A]	proc `$`[A](m: var MutexCountTableRef[A]): string		1099
+nim	`$`	mutextable/tableapi.html#$,ref.MutexCountTableRef[A]	proc `$`[A](m: ref MutexCountTableRef[A]): string		1106
+nimgrp	values	mutextable/tableapi.html#values-procs-all	proc		367
+nimgrp	haskey	mutextable/tableapi.html#hasKey-procs-all	proc		230
+nimgrp	del	mutextable/tableapi.html#del-procs-all	proc		278
+nimgrp	$	mutextable/tableapi.html#$-procs-all	proc		1047
+nimgrp	[]=	mutextable/tableapi.html#[]=-procs-all	proc		112
+nimgrp	take	mutextable/tableapi.html#take-procs-all	proc		310
+nimgrp	getordefault	mutextable/tableapi.html#getOrDefault-procs-all	proc		144
+nimgrp	getorput	mutextable/tableapi.html#getOrPut-procs-all	proc		176
+nimgrp	contains	mutextable/tableapi.html#contains-procs-all	proc		246
+nimgrp	pairs	mutextable/tableapi.html#pairs-procs-all	proc		391
+nimgrp	haskeyorput	mutextable/tableapi.html#hasKeyOrPut-procs-all	proc		209
+nimgrp	inc	mutextable/tableapi.html#inc-procs-all	proc		684
+nimgrp	[]	mutextable/tableapi.html#[]-procs-all	proc		128
+nimgrp	clear	mutextable/tableapi.html#clear-procs-all	proc		326
+nimgrp	len	mutextable/tableapi.html#len-procs-all	proc		262
+nimgrp	pop	mutextable/tableapi.html#pop-procs-all	proc		294
+nimgrp	keys	mutextable/tableapi.html#keys-procs-all	proc		342
+nimgrp	withtable	mutextable/tableapi.html#withTable-templates-all	template		70

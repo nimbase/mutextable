@@ -1,0 +1,36 @@
+nimTitle	core	mutextable/core.html	module mutextable/core		0
+nim	MutexBox	mutextable/core.html#MutexBox	object MutexBox		20
+nim	MutexBoxRef	mutextable/core.html#MutexBoxRef	type MutexBoxRef		25
+nim	isInitialized	mutextable/core.html#isInitialized,MutexBox[T]	proc isInitialized[T](m: var MutexBox[T]): bool		27
+nim	isInitialized	mutextable/core.html#isInitialized,MutexBoxRef[T]	proc isInitialized[T](m: MutexBoxRef[T]): bool		33
+nim	initMutexBox	mutextable/core.html#initMutexBox,sinkT	proc initMutexBox[T](val: sink T): MutexBox[T]		41
+nim	initMutexBox	mutextable/core.html#initMutexBox	proc initMutexBox[T](): MutexBox[T]		47
+nim	newMutexBox	mutextable/core.html#newMutexBox,sinkT	proc newMutexBox[T](val: sink T): MutexBoxRef[T]		53
+nim	newMutexBox	mutextable/core.html#newMutexBox	proc newMutexBox[T](): MutexBoxRef[T]		61
+nim	deinitMutexBox	mutextable/core.html#deinitMutexBox,MutexBox[T]	proc deinitMutexBox[T](m: var MutexBox[T])		67
+nim	deinitMutexBox	mutextable/core.html#deinitMutexBox,MutexBoxRef[T]	proc deinitMutexBox[T](m: MutexBoxRef[T])		74
+nim	withLock	mutextable/core.html#withLock.t,MutexBox[T],untyped	template withLock[T](m: var MutexBox[T]; body: untyped): untyped		99
+nim	withLock	mutextable/core.html#withLock.t,MutexBoxRef[T],untyped	template withLock[T](m: MutexBoxRef[T]; body: untyped): untyped		110
+nim	withValue	mutextable/core.html#withValue.t,MutexBox[T],untyped,untyped	template withValue[T](m: var MutexBox[T]; v: untyped; body: untyped): untyped		121
+nim	withValue	mutextable/core.html#withValue.t,MutexBoxRef[T],untyped,untyped	template withValue[T](m: MutexBoxRef[T]; v: untyped; body: untyped): untyped		133
+nim	tryWithLock	mutextable/core.html#tryWithLock.t,MutexBox[T],untyped	template tryWithLock[T](m: var MutexBox[T]; body: untyped): bool		145
+nim	tryWithLock	mutextable/core.html#tryWithLock.t,MutexBoxRef[T],untyped	template tryWithLock[T](m: MutexBoxRef[T]; body: untyped): bool		156
+nim	getCopy	mutextable/core.html#getCopy,MutexBox[T]	proc getCopy[T](m: var MutexBox[T]): T		169
+nim	getCopy	mutextable/core.html#getCopy,MutexBoxRef[T]	proc getCopy[T](m: MutexBoxRef[T]): T		174
+nim	set	mutextable/core.html#set,MutexBox[T],sinkT	proc set[T](m: var MutexBox[T]; val: sink T)		179
+nim	set	mutextable/core.html#set,MutexBoxRef[T],sinkT	proc set[T](m: MutexBoxRef[T]; val: sink T)		184
+nim	swap	mutextable/core.html#swap,MutexBox[T],T	proc swap[T](m: var MutexBox[T]; val: var T)		189
+nim	swap	mutextable/core.html#swap,MutexBoxRef[T],T	proc swap[T](m: MutexBoxRef[T]; val: var T)		194
+nim	`$`	mutextable/core.html#$,MutexBox[T]	proc `$`[T](m: var MutexBox[T]): string		203
+nim	`$`	mutextable/core.html#$,MutexBoxRef[T]	proc `$`[T](m: MutexBoxRef[T]): string		211
+nimgrp	initmutexbox	mutextable/core.html#initMutexBox-procs-all	proc		41
+nimgrp	isinitialized	mutextable/core.html#isInitialized-procs-all	proc		27
+nimgrp	swap	mutextable/core.html#swap-procs-all	proc		189
+nimgrp	deinitmutexbox	mutextable/core.html#deinitMutexBox-procs-all	proc		67
+nimgrp	$	mutextable/core.html#$-procs-all	proc		203
+nimgrp	getcopy	mutextable/core.html#getCopy-procs-all	proc		169
+nimgrp	newmutexbox	mutextable/core.html#newMutexBox-procs-all	proc		53
+nimgrp	set	mutextable/core.html#set-procs-all	proc		179
+nimgrp	withlock	mutextable/core.html#withLock-templates-all	template		99
+nimgrp	withvalue	mutextable/core.html#withValue-templates-all	template		121
+nimgrp	trywithlock	mutextable/core.html#tryWithLock-templates-all	template		145
